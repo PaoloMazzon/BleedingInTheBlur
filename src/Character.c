@@ -62,6 +62,37 @@ void traits_draw(Traits *traits, const Oct_Vec2 position, bool attack_traits, bo
             "%s", trait_string);
 }
 
+cJSON *serialize_statblock(Statblock *sb) {
+    cJSON *json = cJSON_CreateArray();
+    for (int stat = 0; stat < 4; stat++) {
+        cJSON_AddItemToArray(json, cJSON_CreateNumber(sb->base_stats[stat]));
+        for (int skill = 0; skill < 4; skill++) {
+            cJSON_AddItemToArray(json, cJSON_CreateNumber(
+                *get_skill_pip(sb, stat, skill)));
+        }
+    }
+    return json;
+}
+
+bool deserialize_statblock(cJSON *serial, Statblock *out) {
+    if (!cJSON_IsArray(serial) || cJSON_GetArraySize(serial) != 20)
+        return false;
+    for (int i = 0; i < 20; i++) {
+        if (!cJSON_IsNumber(cJSON_GetArrayItem(serial, i)))
+            return false;
+    }
+    int index = 0;
+    for (int stat = 0; stat < 4; stat++) {
+        out->base_stats[stat] = (int32_t)cJSON_GetNumberValue(cJSON_GetArrayItem(serial, index));
+        index += 1;
+        for (int skill = 0; skill < 4; skill++) {
+            *get_skill_pip(sb, stat, skill) = (int32_t)cJSON_GetNumberValue(cJSON_GetArrayItem(serial, index));
+            index += 1;
+        }
+    }
+    return true;
+}
+
 void base_statblock(Statblock *sb) {
     memset(sb, 0, sizeof(Statblock));
 
