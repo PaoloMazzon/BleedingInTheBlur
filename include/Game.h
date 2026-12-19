@@ -3,10 +3,7 @@
 #include "Structs.h"
 
 // Global game state
-Game *get_game();
-Level *get_level();
-Character *get_player();
-Oct_AssetBundle get_assets();
+extern Game g_game;
 
 void menu_begin();
 void menu_update(); // return value is where to go
