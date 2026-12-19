@@ -8,6 +8,7 @@
 #include "Game.h"
 #include "Structs.h"
 #include "Input.h"
+#include "Character.h"
 
 Game g_game;
 static FILE *g_log_file = NULL;
@@ -410,7 +411,10 @@ void load_options() {
     g_game.options.fullscreen = get_json_bool_with_default(json, "fullscreen", default_options_struct.fullscreen);
     g_game.options.scale_mode = (ScaleMode)get_json_number_with_default(json, "scale mode", default_options_struct.scale_mode);
     g_game.options.enable_debug_logs = (bool)get_json_bool_with_default(json, "debug logs", default_options_struct.enable_debug_logs);
-    // TODO: Serialize/deserialize last stats
+
+    if (!deserialize_statblock(cJSON_GetObjectItem(json, "initial_statblock"), &g_game.options.last_stats)) {
+        slog_warn("Failed to load initial statblock.");
+    }
 
     input_init(cJSON_GetObjectItem(json, "input"));
 
@@ -433,6 +437,7 @@ void save_options() {
     cJSON_AddBoolToObject(json, "fullscreen", g_game.options.fullscreen);
     cJSON_AddNumberToObject(json, "scale mode", g_game.options.scale_mode);
     cJSON_AddBoolToObject(json, "debug logs", g_game.options.enable_debug_logs);
+    cJSON_AddObjectToObject(json, "initial_statblock", serialize_statblock(&g_game.options.last_stats));
     input_save(json);
 
     FILE *f = fopen("save.json", "w");

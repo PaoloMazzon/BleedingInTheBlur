@@ -86,7 +86,7 @@ bool deserialize_statblock(cJSON *serial, Statblock *out) {
         out->base_stats[stat] = (int32_t)cJSON_GetNumberValue(cJSON_GetArrayItem(serial, index));
         index += 1;
         for (int skill = 0; skill < 4; skill++) {
-            *get_skill_pip(sb, stat, skill) = (int32_t)cJSON_GetNumberValue(cJSON_GetArrayItem(serial, index));
+            *get_skill_pip(out, stat, skill) = (int32_t)cJSON_GetNumberValue(cJSON_GetArrayItem(serial, index));
             index += 1;
         }
     }
