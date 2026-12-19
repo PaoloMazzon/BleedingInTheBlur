@@ -1,6 +1,13 @@
 /// \brief Character specific tools
 #pragma once
 #include "Structs.h"
+#include "oct/cJSON.h"
+
+// Returns a new cJSON object with the statblock
+cJSON *serialize_statblock(Statblock *sb);
+
+// Fills a statblock from a given cJSON, returns false if it fails
+bool deserialize_statblock(cJSON *serial, Statblock *out);
 
 // Sets sb to a minimal statblock
 void base_statblock(Statblock *sb);

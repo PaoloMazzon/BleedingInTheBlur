@@ -175,12 +175,29 @@ static void randomize_stats_callback(int32_t _) {
 
 static void last_stats_callback(int32_t _) {
     slog_debug("Last stats selected");
-    // todo this
+
+    // Verify last stats aren't garbage (unused or externally manipulated)
+    int skill_total = 0;
+    int stat_total = 0;
+    for (int stat = 0; stat < 4; stat++) {
+        stat_total += g_game.options.last_stats.base_stats[stat];
+        for (int skill = 0; skill < 4; skill++) {
+            skill_total += *get_skill_pip(&g_game.options.last_stats, stat, skill);
+        }
+    }
+    if (skill_total == 0 || stat_total == 0 ||
+        stat_total > STARTING_BASE_STAT_POINTS || skill_total > STARTING_SKILL_PIPS) {
+        slog_warn("Attempted to select last stats but they were invalid, %i/%i, max = %i/%i", stat_total, skill_total, STARTING_BASE_STAT_POINTS, STARTING_SKILL_PIPS);
+    } else {
+        memcpy(&g_game.options.last_stats, &g_game.player.initial_statblock, sizeof(Statblock));
+    }
 }
 
 static void play_game_callback(int32_t _) {
     slog_debug("Play games selected");
     memcpy(&g_game.player.initial_statblock, &player_starting_statblock, sizeof(Statblock));
+    memcpy(&g_game.player.initial_statblock, &g_game.options.last_stats, sizeof(Statblock));
+    save_options();
     should_play_game = true;
 }
 

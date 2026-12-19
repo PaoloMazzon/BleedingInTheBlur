@@ -447,6 +447,7 @@ typedef struct Options_s {
     bool fullscreen;
     ScaleMode scale_mode;
     bool enable_debug_logs;
+    Statblock last_stats;
 } Options;
 
 // Things that can be on a tile in the dungeon

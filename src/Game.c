@@ -410,6 +410,7 @@ void load_options() {
     g_game.options.fullscreen = get_json_bool_with_default(json, "fullscreen", default_options_struct.fullscreen);
     g_game.options.scale_mode = (ScaleMode)get_json_number_with_default(json, "scale mode", default_options_struct.scale_mode);
     g_game.options.enable_debug_logs = (bool)get_json_bool_with_default(json, "debug logs", default_options_struct.enable_debug_logs);
+    // TODO: Serialize/deserialize last stats
 
     input_init(cJSON_GetObjectItem(json, "input"));
 
