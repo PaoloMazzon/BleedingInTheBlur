@@ -437,7 +437,7 @@ void save_options() {
     cJSON_AddBoolToObject(json, "fullscreen", g_game.options.fullscreen);
     cJSON_AddNumberToObject(json, "scale mode", g_game.options.scale_mode);
     cJSON_AddBoolToObject(json, "debug logs", g_game.options.enable_debug_logs);
-    cJSON_AddObjectToObject(json, "initial_statblock", serialize_statblock(&g_game.options.last_stats));
+    cJSON_AddItemToObject(json, "initial_statblock", serialize_statblock(&g_game.options.last_stats));
     input_save(json);
 
     FILE *f = fopen("save.json", "w");

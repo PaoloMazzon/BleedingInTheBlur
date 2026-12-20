@@ -125,22 +125,22 @@ static void random_character_callback(int32_t _) {
     }                                                                            \
 }
 
-BASE_STAT_CALLBACK(wits, 2, BASE_STAT_MAX)
+BASE_STAT_CALLBACK(wits, 3, BASE_STAT_MAX)
 STAT_CALLBACK(perception, 2, 5)
 STAT_CALLBACK(escape, 2, 5)
 STAT_CALLBACK(deception, 2, 5)
 STAT_CALLBACK(trapping, 2, 5)
-BASE_STAT_CALLBACK(grit, 2, BASE_STAT_MAX)
+BASE_STAT_CALLBACK(grit, 3, BASE_STAT_MAX)
 STAT_CALLBACK(suffer, 2, 5)
 STAT_CALLBACK(healing, 2, 5)
 STAT_CALLBACK(deaths_door, 2, 5)
 STAT_CALLBACK(attrition, 2, 5)
-BASE_STAT_CALLBACK(martial, 2, BASE_STAT_MAX)
+BASE_STAT_CALLBACK(martial, 3, BASE_STAT_MAX)
 STAT_CALLBACK(blades, 2, 5)
 STAT_CALLBACK(marksman, 2, 5)
 STAT_CALLBACK(grappler, 2, 5)
 STAT_CALLBACK(evade, 2, 5)
-BASE_STAT_CALLBACK(learning, 2, BASE_STAT_MAX)
+BASE_STAT_CALLBACK(learning, 3, BASE_STAT_MAX)
 STAT_CALLBACK(occult, 2, 5)
 STAT_CALLBACK(herbalism, 2, 5)
 STAT_CALLBACK(tactics, 2, 5)
@@ -186,17 +186,17 @@ static void last_stats_callback(int32_t _) {
         }
     }
     if (skill_total == 0 || stat_total == 0 ||
-        stat_total > STARTING_BASE_STAT_POINTS || skill_total > STARTING_SKILL_PIPS) {
+        stat_total > STARTING_BASE_STAT_POINTS + 12 || skill_total > STARTING_SKILL_PIPS + 32) {
         slog_warn("Attempted to select last stats but they were invalid, %i/%i, max = %i/%i", stat_total, skill_total, STARTING_BASE_STAT_POINTS, STARTING_SKILL_PIPS);
     } else {
-        memcpy(&g_game.options.last_stats, &g_game.player.initial_statblock, sizeof(Statblock));
+        memcpy(&player_starting_statblock, &g_game.options.last_stats, sizeof(Statblock));
     }
 }
 
 static void play_game_callback(int32_t _) {
     slog_debug("Play games selected");
     memcpy(&g_game.player.initial_statblock, &player_starting_statblock, sizeof(Statblock));
-    memcpy(&g_game.player.initial_statblock, &g_game.options.last_stats, sizeof(Statblock));
+    memcpy(&g_game.options.last_stats, &player_starting_statblock, sizeof(Statblock));
     save_options();
     should_play_game = true;
 }
